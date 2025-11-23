@@ -13,6 +13,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion.tsx";
+import { ChevronRight } from "lucide-react";
 
 export const StartPage = () => {
   const { t } = useTranslation();
@@ -77,7 +78,13 @@ export const StartPage = () => {
             </ResizablePanel>
             <ResizableHandle className="w-[1px] mx-3 opacity-50 bg-foreground/50" />
             <ResizablePanel defaultSize={80} className="text-foreground">
-              Data Panel
+              <div className="text-foreground bg-foreground/5 text-left p-2 flex text-sm">
+                <span className="hover:text-foreground/50">/</span>
+                <ChevronRight className="h-5 w-4 mx-1 text-foreground/50" />
+                <span className="hover:text-foreground/50">produkte</span>
+                <ChevronRight className="h-5 w-4 mx-1 text-foreground/50" />
+                <span className="hover:text-foreground/50">hardware</span>
+              </div>
             </ResizablePanel>
           </ResizablePanelGroup>
         </div>
