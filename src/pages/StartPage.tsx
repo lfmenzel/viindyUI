@@ -31,12 +31,7 @@ export const StartPage = () => {
   return (
     <div className="min-h-screen max-h-screen w-full overflow-y-auto overflow-x-hidden">
       <div className="min-h-screen max-h-screen w-full h-full">
-        <div className="hidden sm:flex sm:flex-row gap-1 sticky top-0">
-          <div className="text-foreground text-lg grow text-left">
-            {t("app.title")}
-          </div>
-          <Configure />
-        </div>
+        <Header />
 
         <div className="flex flex-row min-h-[93vh]">
           <ResizablePanelGroup direction="horizontal" className="min-h-[93vh]">
