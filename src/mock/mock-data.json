@@ -1,0 +1,65 @@
+{
+  "title": "viindy UI Mock",
+  "pages": [
+    {
+      "path": "/",
+      "url": "https://lars-menzel.com",
+      "text": "Root Text",
+      "summary": "Root Summary",
+      "keywords": ["a", "b", "c"],
+      "links": ["a", "b", "c"],
+      "imageURLs": ["a", "b", "c"],
+      "date": ""
+    },
+    {
+      "path": "/produkte",
+      "url": "https://blaxpan.com/Berlin1.html",
+      "text": "Produkte Text",
+      "summary": "Produkte Summary",
+      "keywords": ["a", "b", "c"],
+      "links": ["a", "b", "c"],
+      "imageURLs": ["a", "b", "c"],
+      "date": ""
+    },
+    {
+      "path": "/produkte/software",
+      "url": "https://blaxpan.com/Berlin2.html",
+      "text": "Software Text",
+      "summary": "Software Summary",
+      "keywords": ["a", "b", "c"],
+      "links": ["a", "b", "c"],
+      "imageURLs": ["a", "b", "c"],
+      "date": ""
+    },
+    {
+      "path": "/produkte/hardware",
+      "url": "https://blaxmacro.com/Animals.html",
+      "text": "Hardware Text",
+      "summary": "Hardware Summary",
+      "keywords": ["a", "b", "c"],
+      "links": ["a", "b", "c"],
+      "imageURLs": ["a", "b", "c"],
+      "date": ""
+    },
+    {
+      "path": "/ueber-uns",
+      "url": "https://blaxmacro.com/Black&White.html",
+      "text": "Ueber Uns Text",
+      "summary": "Ueber Uns Summary",
+      "keywords": ["a", "b", "c"],
+      "links": ["a", "b", "c"],
+      "imageURLs": ["a", "b", "c"],
+      "date": ""
+    },
+    {
+      "path": "/ueber-uns/team",
+      "url": "https://lars-menzel.com/welzow-sw.html",
+      "text": "Team Text",
+      "summary": "Team Summary",
+      "keywords": ["a", "b", "c"],
+      "links": ["a", "b", "c"],
+      "imageURLs": ["a", "b", "c"],
+      "date": ""
+    }
+  ]
+}
