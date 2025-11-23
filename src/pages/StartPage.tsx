@@ -7,6 +7,12 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable.tsx";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion.tsx";
 
 export const StartPage = () => {
   const { t } = useTranslation();
@@ -15,14 +21,59 @@ export const StartPage = () => {
     <div className="min-h-screen max-h-screen w-full overflow-y-auto overflow-x-hidden">
       <div className="min-h-screen max-h-screen w-full h-full">
         <div className="hidden sm:flex sm:flex-row gap-1 sticky top-0">
-          <div className="text-foreground text-lg grow">{t("app.title")}</div>
+          <div className="text-foreground text-lg grow text-left">
+            {t("app.title")}
+          </div>
           <Configure />
         </div>
 
         <div className="flex flex-row min-h-[93vh]">
           <ResizablePanelGroup direction="horizontal" className="min-h-[93vh]">
-            <ResizablePanel defaultSize={20} className="text-foreground">
-              Tree
+            <ResizablePanel defaultSize={20}>
+              <Accordion
+                type="single"
+                collapsible
+                defaultValue="item-1"
+                className="text-foreground"
+              >
+                <AccordionItem value="item-1">
+                  <AccordionTrigger>
+                    <span
+                      onClick={(e) => {
+                        alert("/");
+                        e.preventDefault();
+                      }}
+                    >
+                      /
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="ml-4">
+                    <Accordion type="single" collapsible defaultValue="item-2">
+                      <AccordionItem value="item-2">
+                        <AccordionTrigger>
+                          <span
+                            onClick={(e) => {
+                              alert("/produkte");
+                              e.preventDefault();
+                            }}
+                          >
+                            produkte
+                          </span>
+                        </AccordionTrigger>
+                        <AccordionContent
+                          className="my-2 ml-4 hover:text-foreground/50"
+                          onClick={(e) => {
+                            alert("/produkte/hardware");
+                            e.preventDefault();
+                          }}
+                        >
+                          hardware
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
             </ResizablePanel>
             <ResizableHandle className="w-[1px] mx-3 opacity-50 bg-foreground/50" />
             <ResizablePanel defaultSize={80} className="text-foreground">
