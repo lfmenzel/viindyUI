@@ -21,6 +21,7 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs.tsx";
 import { useState } from "react";
+import { Breadcrumbs } from "@/components/Page";
 
 export const StartPage = () => {
   const { t } = useTranslation();
@@ -87,13 +88,7 @@ export const StartPage = () => {
             </ResizablePanel>
             <ResizableHandle className="w-[1px] mx-3 opacity-50 bg-foreground/50" />
             <ResizablePanel defaultSize={80} className="text-foreground">
-              <div className="text-foreground bg-foreground/5 text-left p-2 flex text-sm">
-                <span className="hover:text-foreground/50">/</span>
-                <ChevronRight className="h-5 w-4 mx-1 text-foreground/50" />
-                <span className="hover:text-foreground/50">produkte</span>
-                <ChevronRight className="h-5 w-4 mx-1 text-foreground/50" />
-                <span className="hover:text-foreground/50">hardware</span>
-              </div>
+              <Breadcrumbs breadcrumbs={["/", "produkte", "hardware"]} />
               <Tabs value={activeTab} className="h-full bg-foreground/5">
                 <TabsList className="w-full mb-5">
                   <TabsTrigger
