@@ -23,6 +23,7 @@ export const showTree: Story = {
       "/ueber-uns",
       "/ueber-uns/team",
     ],
+    currentPage: "/",
     onClickAction: (value) => {
       console.log(value);
     },

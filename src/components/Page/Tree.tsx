@@ -1,5 +1,5 @@
-import { type FC } from "react";
-
+import { type FC, useEffect, useState } from "react";
+import { cn } from "@/components/App/helper.ts";
 import {
   Accordion,
   AccordionContent,
@@ -8,89 +8,104 @@ import {
 } from "@/components/ui/accordion.tsx";
 
 export interface TreeProps {
+  currentPage: string;
   pages: string[];
   onClickAction: (value: string) => void;
 }
 
-export const Tree: FC<TreeProps> = ({ pages, onClickAction }) => {
-  const pagePaths = pages.map((page) => page);
+export const Tree: FC<TreeProps> = ({ currentPage, pages, onClickAction }) => {
+  const [childs, setChilds] = useState<string[]>([]);
 
-  return (
-    // <Accordion
-    //   type="single"
-    //   collapsible
-    //   defaultValue="item-1"
-    //   className="text-foreground"
-    // >
-    //   <AccordionItem value="item-1">
-    //     <AccordionTrigger>
-    //       <span
-    //         onClick={(e) => {
-    //           alert("/");
-    //           e.preventDefault();
-    //         }}
-    //       >
-    //         /
-    //       </span>
-    //     </AccordionTrigger>
-    //     <AccordionContent className="ml-4">
-    //       <Accordion type="single" collapsible defaultValue="item-2">
-    //         <AccordionItem value="item-2">
-    //           <AccordionTrigger>
-    //             <span
-    //               onClick={(e) => {
-    //                 alert("/produkte");
-    //                 e.preventDefault();
-    //               }}
-    //             >
-    //               produkte
-    //             </span>
-    //           </AccordionTrigger>
-    //           <AccordionContent
-    //             className="my-2 ml-4 hover:text-foreground/50"
-    //             onClick={(e) => {
-    //               alert("/produkte/hardware");
-    //               e.preventDefault();
-    //             }}
-    //           >
-    //             hardware
-    //           </AccordionContent>
-    //         </AccordionItem>
-    //       </Accordion>
-    //     </AccordionContent>
-    //   </AccordionItem>
-    // </Accordion>
-    <div className="text-x sm:text-lg w-full truncate text-wrap text-left line-clamp-4 sm:line-clamp-none">
-      {pagePaths.map((page: string) => {
-        const pageElements = [
-          "/",
-          ...page.split("/").filter((crumb) => crumb.length > 0),
-        ];
-        const lastElement = pageElements[pageElements.length - 1];
-        return (
-          <Accordion
-            key={page}
-            type="single"
-            collapsible
-            defaultValue="item-1"
-            className="text-foreground"
-          >
-            <AccordionItem value="item-1">
-              <AccordionTrigger>
-                <span
-                  onClick={(e) => {
-                    onClickAction(page);
-                    e.preventDefault();
-                  }}
-                >
-                  {lastElement}
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="ml-4"></AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        );
-      })}
-    </div>
-  );
+  useEffect(() => {
+    if (pages.length > 0) {
+      setChilds(
+        pages
+          .filter((page) => page != currentPage)
+          .filter((page) => page.startsWith(currentPage)),
+      );
+    }
+  }, [pages, currentPage]);
+
+  if (childs.length == 0) {
+    return (
+      <div
+        onClick={(e) => {
+          onClickAction(currentPage);
+          e.preventDefault();
+        }}
+        className={cn(
+          "text-foreground text-left hover:text-foreground/50 my-1",
+          currentPage != "/" && currentPage.split("/").length == 1 && `ml-3`,
+          currentPage != "/" && currentPage.split("/").length == 2 && `ml-6`,
+          currentPage != "/" && currentPage.split("/").length == 3 && `ml-9`,
+        )}
+      >
+        {currentPage == "/" ? "/" : currentPage.split("/").pop()}
+      </div>
+    );
+  } else {
+    return (
+      <Accordion
+        key={currentPage}
+        type="single"
+        collapsible
+        defaultValue="lastElement"
+        className="text-foreground text-left"
+      >
+        <AccordionItem value="lastElement">
+          <AccordionTrigger>
+            <div
+              onClick={(e) => {
+                onClickAction(currentPage);
+                e.preventDefault();
+              }}
+              className={cn(
+                "text-left",
+                currentPage != "/" &&
+                  currentPage.split("/").length == 1 &&
+                  `ml-1`,
+                currentPage != "/" &&
+                  currentPage.split("/").length == 2 &&
+                  `ml-3`,
+                currentPage != "/" &&
+                  currentPage.split("/").length == 3 &&
+                  `ml-5`,
+              )}
+            >
+              {currentPage == "/" ? "/" : currentPage.split("/").pop()}
+            </div>
+          </AccordionTrigger>
+          <AccordionContent>
+            {childs.length > 0 && (
+              <div className="text-foreground">
+                {childs
+                  .filter((child) => child.startsWith(currentPage))
+                  .filter((child) => child != currentPage)
+                  .filter(
+                    (child) =>
+                      child.split("/").length -
+                        (currentPage == "/"
+                          ? 1
+                          : currentPage.split("/").length) <
+                      2,
+                  )
+                  .map((child: string) => {
+                    return (
+                      <Tree
+                        key={child}
+                        currentPage={child}
+                        pages={childs}
+                        onClickAction={(child) => {
+                          onClickAction(child);
+                        }}
+                      />
+                    );
+                  })}
+              </div>
+            )}
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    );
+  }
 };

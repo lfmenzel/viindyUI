@@ -58,8 +58,7 @@ export const PageSM: FC = () => {
               <FieldList
                 values={currentPageData.keywords}
                 label="app.keywords"
-                elementClassName="bg-red-400/25"
-                className="bg-red-400/5"
+                elementClassName="bg-blue-400/25"
               />
               <Field
                 value={currentPageData.summary}
@@ -75,13 +74,11 @@ export const PageSM: FC = () => {
                 values={currentPageData.links}
                 label="app.links"
                 elementClassName="bg-green-400/25"
-                className="green/5"
               />
               <ImageList
                 values={currentPageData.imageURLs}
                 label="app.images"
-                elementClassName="bg-black/15"
-                className="blue/5"
+                elementClassName="bg-black/25"
               />
             </div>
           )}

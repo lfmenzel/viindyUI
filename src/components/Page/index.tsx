@@ -1,4 +1,4 @@
-export { Tree, type TreeProps } from "./Tree";
+export { Tree, type TreeProps } from "./Tree.tsx";
 export { TreeSM } from "./TreeSM";
 export { PageSM } from "./PageSM.tsx";
 export { Header } from "./Header";

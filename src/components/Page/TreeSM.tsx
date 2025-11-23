@@ -1,20 +1,30 @@
-import { type FC } from "react";
+import { type FC, useEffect, useState } from "react";
 
-import { Tree } from "@/components/Page/Tree.tsx";
 import { useAppDispatch, useAppSelector } from "@/redux";
 import { setCurrentPage } from "@/redux/page.ts";
+import { Tree } from "@/components/Page";
 
 export const TreeSM: FC = () => {
   const dispatch = useAppDispatch();
   const { pages } = useAppSelector((state) => state.page);
-  const pagePaths = pages.map((page) => page.path);
+  const [pagePaths, setPagePaths] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (pages.length > 0) {
+      setPagePaths(pages.map((page) => page.path));
+    }
+  }, [pages]);
 
   return (
-    <Tree
-      pages={pagePaths}
-      onClickAction={(target: string) => {
-        dispatch(setCurrentPage(target));
-      }}
-    />
+    pages &&
+    pagePaths.length > 0 && (
+      <Tree
+        pages={pagePaths}
+        onClickAction={(target: string) => {
+          dispatch(setCurrentPage(target));
+        }}
+        currentPage={"/"}
+      />
+    )
   );
 };
