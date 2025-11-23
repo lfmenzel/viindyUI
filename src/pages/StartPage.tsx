@@ -1,33 +1,18 @@
-import { useTranslation } from "react-i18next";
-import { ChevronRight } from "lucide-react";
-
 import { Footer } from "@/components/App";
-import { Configure } from "@/components/App/Configure.tsx";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable.tsx";
+import { Header, Page } from "@/components/Page";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion.tsx";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs.tsx";
-import { useState } from "react";
-import { Breadcrumbs } from "@/components/Page";
 
 export const StartPage = () => {
-  const { t } = useTranslation();
-
-  const [activeTab, setActiveTab] = useState("Data");
-
   return (
     <div className="min-h-screen max-h-screen w-full overflow-y-auto overflow-x-hidden">
       <div className="min-h-screen max-h-screen w-full h-full">
@@ -80,40 +65,20 @@ export const StartPage = () => {
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
+              {/*<Tree*/}
+              {/*  pages={[*/}
+              {/*    "/",*/}
+              {/*    "/produkte",*/}
+              {/*    "/produkte/software",*/}
+              {/*    "/produkte/hardware",*/}
+              {/*    "/ueber-uns",*/}
+              {/*    "/ueber-uns/team",*/}
+              {/*  ]}*/}
+              {/*/>*/}
             </ResizablePanel>
             <ResizableHandle className="w-[1px] mx-3 opacity-50 bg-foreground/50" />
             <ResizablePanel defaultSize={80} className="text-foreground">
-              <Breadcrumbs breadcrumbs={["/", "produkte", "hardware"]} />
-              <Tabs value={activeTab} className="h-full bg-foreground/5">
-                <TabsList className="w-full mb-5">
-                  <TabsTrigger
-                    value="Data"
-                    onClick={() => {
-                      setActiveTab("Data");
-                    }}
-                  >
-                    <span className="hover:text-foreground/75">
-                      {t(`app.data`)}
-                    </span>
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="Page"
-                    onClick={() => {
-                      setActiveTab("Page");
-                    }}
-                  >
-                    <span className="hover:text-foreground/75">
-                      {t(`app.page`)}
-                    </span>
-                  </TabsTrigger>
-                </TabsList>
-                <TabsContent value="Page" className="text-foreground">
-                  {t(`app.page`)}
-                </TabsContent>
-                <TabsContent value="Data" className="text-foreground">
-                  {t(`app.data`)}
-                </TabsContent>
-              </Tabs>
+              <Page />
             </ResizablePanel>
           </ResizablePanelGroup>
         </div>
