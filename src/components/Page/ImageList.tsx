@@ -23,6 +23,7 @@ export const ImageList: FC<ImageListProps> = ({
         {values.map((value: string) => (
           <img
             src={value}
+            key={value}
             className={cn("rounded-xl h-30", elementClassName)}
             alt={value}
           />

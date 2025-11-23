@@ -15,6 +15,9 @@ type Story = StoryObj<typeof meta>;
 
 export const showBreadcrumbs: Story = {
   args: {
-    breadcrumbs: ["/", "produkte", "hardware"],
+    currentPage: "/produkte/hardware",
+    onClickAction: (value) => {
+      console.log(value);
+    },
   },
 };

@@ -22,6 +22,7 @@ export const FieldList: FC<FieldListProps> = ({
       <div className="bg-foreground/10 p-2 mx-5 mt-5 rounded-xl flex flex-row gap-2">
         {values.map((value: string) => (
           <div
+            key={value}
             className={cn("bg-foreground/25 rounded-xl px-5", elementClassName)}
           >
             {value}

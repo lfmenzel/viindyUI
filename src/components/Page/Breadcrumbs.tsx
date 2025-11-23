@@ -1,12 +1,15 @@
 import { type FC } from "react";
 import { ChevronRight } from "lucide-react";
-import { setCurrentPage } from "@/redux/page.ts";
-import { useAppDispatch, useAppSelector } from "@/redux";
 
-export const Breadcrumbs: FC = () => {
-  const dispatch = useAppDispatch();
-  const currentPage = useAppSelector((state) => state.page.currentPage);
+export interface BreadcrumbsProps {
+  currentPage: string;
+  onClickAction: (value: string) => void;
+}
 
+export const Breadcrumbs: FC<BreadcrumbsProps> = ({
+  currentPage,
+  onClickAction,
+}) => {
   const breadcrumbs = [
     "/",
     ...currentPage.split("/").filter((crumb) => crumb.length > 0),
@@ -19,16 +22,13 @@ export const Breadcrumbs: FC = () => {
           <span
             className="hover:text-foreground/50"
             onClick={() => {
-              dispatch(
-                setCurrentPage(
-                  "/" +
-                    breadcrumbs
-                      .filter(
-                        (_, indexCrumb) =>
-                          indexCrumb <= index && indexCrumb != 0,
-                      )
-                      .join("/"),
-                ),
+              onClickAction(
+                "/" +
+                  breadcrumbs
+                    .filter(
+                      (_, indexCrumb) => indexCrumb <= index && indexCrumb != 0,
+                    )
+                    .join("/"),
               );
             }}
           >

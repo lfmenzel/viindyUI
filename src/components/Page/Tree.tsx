@@ -1,6 +1,5 @@
 import { type FC } from "react";
-import { useAppDispatch, useAppSelector } from "@/redux";
-import { setCurrentPage } from "@/redux/page.ts";
+
 import {
   Accordion,
   AccordionContent,
@@ -8,10 +7,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion.tsx";
 
-export const Tree: FC = () => {
-  const { pages } = useAppSelector((state) => state.page);
-  const pagePaths = pages.map((page) => page.path);
-  const dispatch = useAppDispatch();
+export interface TreeProps {
+  pages: string[];
+  onClickAction: (value: string) => void;
+}
+
+export const Tree: FC<TreeProps> = ({ pages, onClickAction }) => {
+  const pagePaths = pages.map((page) => page);
 
   return (
     // <Accordion
@@ -77,7 +79,7 @@ export const Tree: FC = () => {
               <AccordionTrigger>
                 <span
                   onClick={(e) => {
-                    dispatch(setCurrentPage(page));
+                    onClickAction(page);
                     e.preventDefault();
                   }}
                 >

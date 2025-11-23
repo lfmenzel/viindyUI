@@ -1,18 +1,17 @@
 import { type FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Breadcrumbs } from "@/components/Page/Breadcrumbs.tsx";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs.tsx";
-import { setShowData } from "@/redux/page.ts";
+import { setCurrentPage, setShowData } from "@/redux/page.ts";
 import { useAppDispatch, useAppSelector } from "@/redux";
-import { Field, FieldList, ImageList } from "@/components/Page";
+import { Field, FieldList, ImageList, Breadcrumbs } from "@/components/Page";
 
-export const Page: FC = () => {
+export const PageSM: FC = () => {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
 
@@ -25,7 +24,12 @@ export const Page: FC = () => {
 
   return (
     <>
-      <Breadcrumbs />
+      <Breadcrumbs
+        currentPage={currentPage}
+        onClickAction={(target: string) => {
+          dispatch(setCurrentPage(target));
+        }}
+      />
       <Tabs
         value={showData ? "Data" : "Page"}
         className="h-full bg-foreground/5"
@@ -82,8 +86,17 @@ export const Page: FC = () => {
             </div>
           )}
         </TabsContent>
-        <TabsContent value="Page" className="text-foreground">
-          {currentPageData && currentPageData.url}
+        <TabsContent
+          value="Page"
+          className="text-foreground items-center justify-center flex bg-foreground/10"
+        >
+          {currentPageData && (
+            <iframe
+              src={currentPageData.url}
+              className="size-[80%]"
+              title="W3Schools Free Online Web Tutorials"
+            ></iframe>
+          )}
         </TabsContent>
       </Tabs>
     </>
