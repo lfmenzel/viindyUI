@@ -3,7 +3,12 @@
     "app": {
       "title": "viindy UI",
       "page": "Page",
-      "data": "Data"
+      "data": "Data",
+      "text": "Text",
+      "summary": "Summary",
+      "keywords": "Keywords",
+      "links": "Links",
+      "images": "Images"
     },
     "locale": "en-US",
     "format": {

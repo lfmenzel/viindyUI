@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/tabs.tsx";
 import { setShowData } from "@/redux/page.ts";
 import { useAppDispatch, useAppSelector } from "@/redux";
+import { Field, FieldList, ImageList } from "@/components/Page";
 
 export const Page: FC = () => {
   const { t } = useTranslation();
@@ -50,11 +51,34 @@ export const Page: FC = () => {
         <TabsContent value="Data" className="text-foreground">
           {currentPageData && (
             <div>
-              <p>{currentPageData.keywords}</p>
-              <p>{currentPageData.summary}</p>
-              <p>{currentPageData.links}</p>
-              <p>{currentPageData.imageURLs}</p>
-              <p>{currentPageData.text}</p>
+              <FieldList
+                values={currentPageData.keywords}
+                label="app.keywords"
+                elementClassName="bg-red-400/25"
+                className="bg-red-400/5"
+              />
+              <Field
+                value={currentPageData.summary}
+                label="app.summary"
+                elementClassName="min-h-[100px]"
+              />
+              <Field
+                value={currentPageData.text}
+                label="app.text"
+                elementClassName="min-h-[250px]"
+              />
+              <FieldList
+                values={currentPageData.links}
+                label="app.links"
+                elementClassName="bg-green-400/25"
+                className="green/5"
+              />
+              <ImageList
+                values={currentPageData.imageURLs}
+                label="app.images"
+                elementClassName="bg-black/15"
+                className="blue/5"
+              />
             </div>
           )}
         </TabsContent>
