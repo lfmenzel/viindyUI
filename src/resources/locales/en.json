@@ -1,0 +1,15 @@
+{
+  "translation": {
+    "app": {
+      "title": "viindy UI"
+    },
+    "locale": "en-US",
+    "format": {
+      "dateTime": "yyyy/MM/dd p",
+      "date": "yyyy/MM/dd",
+      "time": "p",
+      "dateTechnical": "yyyy-MM-dd",
+      "timeTechnical": "HH:mm:ss"
+    }
+  }
+}
