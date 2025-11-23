@@ -11,21 +11,20 @@ import {
 import { setShowData } from "@/redux/page.ts";
 import { useAppDispatch, useAppSelector } from "@/redux";
 
-export interface PageProps {
-  id: string;
-}
-
-export const Page: FC<PageProps> = ({ id }) => {
+export const Page: FC = () => {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
 
-  const { pages, showData } = useAppSelector((state) => state.page);
+  const { pages, showData, currentPage } = useAppSelector(
+    (state) => state.page,
+  );
 
-  const currentPage = pages.find((page) => page.path === id);
+  const currentPageData =
+    pages.find((page) => page.path === currentPage) ?? pages[0];
 
   return (
     <>
-      <Breadcrumbs breadcrumbs={["/", "produkte", "hardware"]} />
+      <Breadcrumbs />
       <Tabs
         value={showData ? "Data" : "Page"}
         className="h-full bg-foreground/5"
@@ -49,18 +48,18 @@ export const Page: FC<PageProps> = ({ id }) => {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="Data" className="text-foreground">
-          {currentPage && (
+          {currentPageData && (
             <div>
-              <p>{currentPage.keywords}</p>
-              <p>{currentPage.summary}</p>
-              <p>{currentPage.links}</p>
-              <p>{currentPage.imageURLs}</p>
-              <p>{currentPage.text}</p>
+              <p>{currentPageData.keywords}</p>
+              <p>{currentPageData.summary}</p>
+              <p>{currentPageData.links}</p>
+              <p>{currentPageData.imageURLs}</p>
+              <p>{currentPageData.text}</p>
             </div>
           )}
         </TabsContent>
         <TabsContent value="Page" className="text-foreground">
-          {currentPage && currentPage.url}
+          {currentPageData && currentPageData.url}
         </TabsContent>
       </Tabs>
     </>
