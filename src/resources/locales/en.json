@@ -1,7 +1,9 @@
 {
   "translation": {
     "app": {
-      "title": "viindy UI"
+      "title": "viindy UI",
+      "page": "Page",
+      "data": "Data"
     },
     "locale": "en-US",
     "format": {

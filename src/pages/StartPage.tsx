@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { ChevronRight } from "lucide-react";
 
 import { Footer } from "@/components/App";
 import { Configure } from "@/components/App/Configure.tsx";
@@ -13,10 +14,18 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion.tsx";
-import { ChevronRight } from "lucide-react";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs.tsx";
+import { useState } from "react";
 
 export const StartPage = () => {
   const { t } = useTranslation();
+
+  const [activeTab, setActiveTab] = useState("Data");
 
   return (
     <div className="min-h-screen max-h-screen w-full overflow-y-auto overflow-x-hidden">
@@ -85,6 +94,36 @@ export const StartPage = () => {
                 <ChevronRight className="h-5 w-4 mx-1 text-foreground/50" />
                 <span className="hover:text-foreground/50">hardware</span>
               </div>
+              <Tabs value={activeTab} className="h-full bg-foreground/5">
+                <TabsList className="w-full mb-5">
+                  <TabsTrigger
+                    value="Data"
+                    onClick={() => {
+                      setActiveTab("Data");
+                    }}
+                  >
+                    <span className="hover:text-foreground/75">
+                      {t(`app.data`)}
+                    </span>
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="Page"
+                    onClick={() => {
+                      setActiveTab("Page");
+                    }}
+                  >
+                    <span className="hover:text-foreground/75">
+                      {t(`app.page`)}
+                    </span>
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value="Page" className="text-foreground">
+                  {t(`app.page`)}
+                </TabsContent>
+                <TabsContent value="Data" className="text-foreground">
+                  {t(`app.data`)}
+                </TabsContent>
+              </Tabs>
             </ResizablePanel>
           </ResizablePanelGroup>
         </div>
