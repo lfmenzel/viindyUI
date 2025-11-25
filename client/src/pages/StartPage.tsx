@@ -5,12 +5,9 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable.tsx";
 import { Header, PageSM, TreeSM } from "@/components/Page";
-import { usePages } from "@/hooks/usePages.ts";
 
 export const StartPage = () => {
-  usePages();
-
-  return (
+    return (
     <div className="min-h-screen max-h-screen w-full overflow-y-auto overflow-x-hidden">
       <div className="min-h-screen max-h-screen w-full h-full">
         <Header />

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { BrowserRouter, Routes } from "react-router-dom";
 
 import { useAppDispatch, useAppSelector } from "@/redux";
-import { useLayout } from "@/components/App/helper";
+import { cn, useLayout } from "@/components/App/helper";
 import { setBreakpoint } from "@/redux/app";
 import { BreakpointChecker } from "@/components/App";
 
@@ -16,7 +16,7 @@ export const App = () => {
   const {
     i18n: { changeLanguage },
   } = useTranslation();
-  const { language } = useAppSelector((state) => state.app);
+  const { language, errorMode } = useAppSelector((state) => state.app);
 
   const dispatch = useAppDispatch();
   const { layoutRef, breakpoint } = useLayout();
@@ -37,14 +37,21 @@ export const App = () => {
   }, [language, changeLanguage]);
 
   return (
-    <main className="h-full text-center bg-background overflow-hidden">
+    <main
+      className={cn(
+        "h-full text-center bg-background overflow-hidden",
+        errorMode && "bg-red-400/20",
+      )}
+    >
       <div
         className="min-h-screen max-h-screen w-full p-2 md:p-4"
         ref={layoutRef}
       >
         <BrowserRouter>
-          <Routes>{RouteComponent("/", <StartPage />)}</Routes>
-          <Routes>{RouteComponent("/formular", <FormularPage />)}</Routes>
+          <Routes>
+            {RouteComponent("/", <StartPage />)}
+            {RouteComponent("/formular", <FormularPage />)}
+          </Routes>
           <BreakpointChecker />
         </BrowserRouter>
       </div>

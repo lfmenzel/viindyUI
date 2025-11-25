@@ -1,4 +1,4 @@
-# viindy UI
+# Client
 
 ## Install:
 ### Make sure to use the same .env values as in the server!

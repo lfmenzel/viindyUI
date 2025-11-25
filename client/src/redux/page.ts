@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { PageData } from "@/hooks/usePages.ts";
+import { PageData } from "@/api/pages.ts";
 
 interface PageState {
   showData: boolean;

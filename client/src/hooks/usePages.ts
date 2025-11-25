@@ -1,22 +1,57 @@
-import mockData from "../mock/mock-data.json";
-import { setCurrentPage, setPages } from "@/redux/page.ts";
+import { useEffect, useState } from "react";
+
+import { fetchPages, PageData } from "@/api/pages.ts";
+import { setErrorMode } from "@/redux/app.ts";
 import { useAppDispatch } from "@/redux";
 
-export interface PageData {
-  path: string;
-  url: string;
-  text: string;
-  summary: string;
-  keywords: string[];
-  links: string[];
-  imageURLs: string[];
-}
-
-export const usePages = () => {
-  const fileContent = mockData;
+export const usePages = (query: string) => {
   const dispatch = useAppDispatch();
-  dispatch(setPages(fileContent || []));
-  if (fileContent.length > 0) {
-    dispatch(setCurrentPage(fileContent[fileContent.length - 1].path));
-  }
+  const [loading, setLoading] = useState(false);
+  const [pages, setPages] = useState<PageData[]>([]);
+  const [pagination, setPagination] = useState({
+    total: 0,
+    offset: 0,
+  });
+
+  useEffect(() => {
+    setLoading(true);
+    fetchPages("").then((res) => {
+      if (res == undefined || typeof res == "number") {
+        dispatch(setErrorMode(true));
+      } else {
+        setPages(res.data.results);
+        setPagination({
+          total: res.data.totalCount,
+          offset: res.data.results.length,
+        });
+        dispatch(setErrorMode(false));
+      }
+      setLoading(false);
+    });
+  }, [query]);
+
+  const fetchNext = async () => {
+    if (loading) return;
+    if (pages.length === pagination.total) return;
+    setLoading(true);
+    fetchPages(query, pagination.offset, 20).then((res) => {
+      if (res == undefined || typeof res == "number") {
+        dispatch(setErrorMode(true));
+      } else {
+        setPages((prev) => [...prev, ...res.data.results]);
+        setPagination((prev) => ({
+          total: res.data.totalCount,
+          offset: prev.offset + res.data.results.length,
+        }));
+        dispatch(setErrorMode(false));
+      }
+      setLoading(false);
+    });
+  };
+
+  return {
+    loading,
+    pages: pages,
+    fetchNext: fetchNext,
+  };
 };

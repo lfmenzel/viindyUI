@@ -1,13 +1,14 @@
 interface ImportMetaEnv {
-  readonly VITE_VIINDY_HOST: string;
-  readonly VITE_VIINDY_PORT: string;
+  readonly VITE_SERVER_HOST: string;
+  readonly VITE_SERVER_PORT: string;
+
+  readonly VITE_CLIENT_HOST: string;
+  readonly VITE_CLIENT_PORT: string;
 }
 
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
-
-/// <reference types="vite/client" />
 
 // CSS module type declarations
 declare module "*.css" {
