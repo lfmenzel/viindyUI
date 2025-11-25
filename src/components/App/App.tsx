@@ -10,6 +10,7 @@ import { BreakpointChecker } from "@/components/App";
 import "@/css/index.css";
 import { RouteComponent } from "@/components/App/Route.tsx";
 import { StartPage } from "@/pages/StartPage.tsx";
+import { FormularPage } from "@/pages/FormularPage.tsx";
 
 export const App = () => {
   const {
@@ -43,6 +44,7 @@ export const App = () => {
       >
         <BrowserRouter>
           <Routes>{RouteComponent("/", <StartPage />)}</Routes>
+          <Routes>{RouteComponent("/formular", <FormularPage />)}</Routes>
           <BreakpointChecker />
         </BrowserRouter>
       </div>
